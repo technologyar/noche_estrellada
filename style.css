@@ -1,0 +1,161 @@
+
+
+:root {
+  --zoom: 120;
+  --black: #000;
+  --white: #fff;
+  --grey: #999;
+  --bg: #202020;
+  --unit: 1vmin;
+  --available-screen-min: 665;
+  --px: calc(var(--zoom) * (var(--unit) / var(--available-screen-min)));
+  --space-animation-time: 40s;
+  --moon-animation-time: 20s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+body {
+  background-color: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.canvas {
+  width: 100%;
+  height: 100vh;
+  background-color: var(--black);
+  background-image: url("assets/fondo.jpg");
+  background-repeat: repeat-y;
+  background-position: left;
+  background-size: cover;
+  display: grid;
+  place-items: center;
+  animation: move-space var(--space-animation-time) linear infinite;
+}
+
+.moon {
+  background-color: var(--grey);
+  width: calc(200 * var(--px));
+  height: calc(200 * var(--px));
+  border-radius: 50%;
+  box-shadow: 0 0 calc(70 * var(--px)) calc(5 * var(--px)) #fff;
+  background-image: url("assets/luna.jpg");
+  background-size: calc(430 * var(--px));
+  background-position: left;
+  background-repeat: no-repeat;
+  animation: rotate-moon var(--moon-animation-time) linear infinite;
+}
+
+@keyframes move-space {
+  to {
+    background-position: right;
+  }
+}
+
+@keyframes rotate-moon {
+  to {
+    background-position: right;
+  }
+}
+
+
+
+/* CONTENEDOR CON FONDO ANIMADO A LA IZQUIERDA */
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: url("assets/fondo.jpg") repeat-x center center;
+  background-size: cover;
+  animation: fondoDeslizar 60s linear infinite;
+}
+
+/* ANIMACIÓN DE FONDO */
+@keyframes fondoDeslizar {
+  from { background-position-x: 0; }
+  to   { background-position-x: -100vw; }
+}
+
+
+/* ESTRELLA FUGAZ */
+.estrella-fugaz {
+  position: absolute;
+  top: 20%;
+  left: -10%;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(250, 250, 250, 0.025),white, rgba(255, 252, 252, 0.974));
+  opacity: 0;
+  transform: rotate(45deg);
+  animation: fugaz 6s linear infinite;
+  z-index: 1;
+}
+
+
+/* Rotación de fondo dentro de la luna */
+@keyframes rotarTextura {
+  0%   { background-position-x: 0; }
+  100% { background-position-x: 400px; }
+}
+
+
+/* Animación diagonal hacia abajo derecha */
+@keyframes disparo {
+  0% {
+    transform: translate(0, 0) rotate(45deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(700px, 700px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Varias estrellas fugaces */
+.estrella1 {
+  top: 5%;
+  left: 5%;
+  animation: disparo 5s linear infinite;
+  animation-delay: 0s;
+}
+.estrella2 {
+  top: 10%;
+  left: 20%;
+  animation: disparo 6s linear infinite;
+  animation-delay: 2s;
+}
+.estrella3 {
+  top: 0%;
+  left: 50%;
+  animation: disparo 7s linear infinite;
+  animation-delay: 4s;
+}
+.estrella4 {
+  top: -10%;
+  left: 70%;
+  animation: disparo 6s linear infinite;
+  animation-delay: 1s;
+}
+.estrella5 {
+  top: -5%;
+  left: 90%;
+  animation: disparo 7s linear infinite;
+  animation-delay: 3s;
+}
+.estrella6 {
+  top: -8%;
+  left: 30%;
+  animation: disparo 8s linear infinite;
+  animation-delay: 5s;
+}
